@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B3D91" />
+  <meta name="description" content="A premium, fast, advertisement-supported daily web experience." />
+  <title>Daily Experience — Premium Web Flow</title>
+
+  <style>
+    /* ==========================================================================
+       1. CUSTOM FONT SYSTEM (@font-face with graceful system fallbacks)
+       ========================================================================== */
+    @font-face {
+      font-family: 'MOON';
+      src: url('fonts/moon.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'GOODLY';
+      src: url('fonts/goodly.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'EXBED';
+      src: url('fonts/exbed.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       2. DESIGN TOKENS & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --color-primary: #0B3D91;
+      --color-secondary: #3BA7F2;
+      --color-tertiary: #7FE7D6;
+      --color-bg: #E8F6FF;
+      --color-white: #FFFFFF;
+      --color-text: #14243A;
+      --color-text-muted: rgba(20, 36, 58, 0.72);
+
+      --font-moon: 'MOON', 'Trebuchet MS', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-goodly: 'GOODLY', 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-exbed: 'EXBED', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'Segoe UI', monospace;
+
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+      --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow:
+        0 18px 45px rgba(11, 61, 145, 0.10),
+        0 6px 18px rgba(59, 167, 242, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glow-accent: 0 0 28px rgba(59, 167, 242, 0.28), 0 0 56px rgba(127, 231, 214, 0.18);
+
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 30px;
+      --radius-pill: 9999px;
+
+      --max-width: 1100px;
+      --transition-smooth: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       3. RESET & BASE LAYOUT
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-goodly);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      line-height: 1.6;
+      overflow-x: clip;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       4. ANIMATED BACKGROUND & FLOATING DECORATIVE ELEMENTS
+       ========================================================================== */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(127, 231, 214, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 86% 22%, rgba(59, 167, 242, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 75% 84%, rgba(11, 61, 145, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 20% 82%, rgba(127, 231, 214, 0.42) 0%, transparent 45%),
+        linear-gradient(145deg, #E8F6FF 0%, #F4FBFF 48%, #DFF4F9 100%);
+      background-size: 140% 140%;
+      animation: gradientShift 16s ease-in-out infinite alternate;
+    }
+
+    .floating-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.65;
+      will-change: transform;
+    }
+
+    .orb--1 {
+      width: 260px;
+      height: 260px;
+      top: 8%;
+      left: -60px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(127, 231, 214, 0.42));
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      animation: floatSlow 12s ease-in-out infinite;
+    }
+
+    .orb--2 {
+      width: 340px;
+      height: 340px;
+      top: 42%;
+      right: -100px;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.85), rgba(59, 167, 242, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      animation: floatSlow 15s ease-in-out infinite reverse;
+    }
+
+    .orb--3 {
+      width: 180px;
+      height: 180px;
+      bottom: 6%;
+      left: 14%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(11, 61, 145, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      animation: floatSlow 10s ease-in-out infinite 1.5s;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(14px, -22px, 0) scale(1.04); }
+    }
+
+    /* ==========================================================================
+       5. GLASS NAVBAR & STEP INDICATOR
+       ========================================================================== */
+    .navbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 16px 8px;
+    }
+
+    .navbar {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--color-primary);
+      cursor: default;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary) 65%, var(--color-tertiary));
+      display: grid;
+      place-items: center;
+      color: var(--color-white);
+      box-shadow: 0 8px 18px rgba(11, 61, 145, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-moon);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    .nav-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-step {
+      font-family: var(--font-goodly);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--color-text-muted);
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      transition: var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-step .step-num {
+      font-family: var(--font-exbed);
+      font-size: 0.75rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(11, 61, 145, 0.10);
+      color: var(--color-primary);
+    }
+
+    .nav-step.is-active {
+      color: var(--color-white);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(59, 167, 242, 0.28);
+    }
+
+    .nav-step.is-active .step-num {
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--color-white);
+    }
+
+    .nav-step.is-done {
+      color: var(--color-primary);
+      background: rgba(127, 231, 214, 0.35);
+      border-color: rgba(127, 231, 214, 0.8);
+    }
+
+    .nav-step-label {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      .nav-step-label {
+        display: inline;
+      }
+      .navbar {
+        padding: 12px 24px;
+      }
+      .brand-name {
+        font-size: 1.18rem;
+      }
+    }
+
+    /* ==========================================================================
+       6. SHARED GLASS COMPONENTS & BUTTONS
+       ========================================================================== */
+    .app-main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .view-section.is-visible {
+      display: block;
+      animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(127, 231, 214, 0.35), rgba(59, 167, 242, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      font-family: var(--font-goodly);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--color-white);
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 68%, var(--color-tertiary) 130%);
+      background-size: 180% 180%;
+      border: none;
+      border-radius: var(--radius-pill);
+      min-height: 54px;
+      padding: 14px 34px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(11, 61, 145, 0.24), 0 0 22px rgba(59, 167, 242, 0.26);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.4s ease, opacity 0.25s ease;
+      position: relative;
+      text-decoration: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow: 0 16px 34px rgba(11, 61, 145, 0.30), 0 0 28px rgba(127, 231, 214, 0.42);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid rgba(59, 167, 242, 0.55);
+      outline-offset: 3px;
+    }
+
+    .btn-primary:disabled {
+      cursor: not-allowed;
+      background: linear-gradient(135deg, rgba(11, 61, 145, 0.36), rgba(59, 167, 242, 0.36));
+      box-shadow: none;
+      opacity: 0.78;
+      transform: none;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(59, 167, 242, 0.28);
+      color: var(--color-primary);
+      font-family: var(--font-goodly);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(11, 61, 145, 0.06);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-tertiary));
+      box-shadow: 0 0 10px var(--color-tertiary);
+    }
+
+    /* ==========================================================================
+       7. HOME PAGE SECTION
+       ========================================================================== */
+    .hero-card {
+      padding: 36px 22px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-moon);
+      font-size: clamp(2rem, 5.2vw, 3.55rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 18px auto 16px;
+      max-width: 18ch;
+      background: linear-gradient(135deg, var(--color-primary) 15%, var(--color-secondary) 72%, #198D8C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-goodly);
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .info-glass-card {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(11, 61, 145, 0.06);
+    }
+
+    .info-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(11, 61, 145, 0.08);
+    }
+
+    .info-title {
+      font-family: var(--font-goodly);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .info-item {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(232, 246, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .info-index {
+      font-family: var(--font-exbed);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-white);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-item h3 {
+      font-family: var(--font-goodly);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+
+    .info-item p {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      line-height: 1.48;
+    }
+
+    @media (min-width: 760px) {
+      .hero-card {
+        padding: 54px 44px;
+      }
+      .info-glass-card {
+        padding: 28px 30px;
+      }
+      .info-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    /* ==========================================================================
+       8. ADVERTISEMENT VIEWING PAGE & STICKY PROGRESS
+       ========================================================================== */
+    .ad-progress-sticky {
+      position: sticky;
+      top: 78px;
+      z-index: 80;
+      margin-bottom: 24px;
+    }
+
+    .ad-progress-card {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .ad-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ad-progress-label {
+      font-family: var(--font-goodly);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ad-progress-count {
+      font-family: var(--font-exbed);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      background: rgba(59, 167, 242, 0.12);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .ad-progress-percent {
+      font-family: var(--font-exbed);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 61, 145, 0.10);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-tertiary));
+      box-shadow: 0 0 14px rgba(59, 167, 242, 0.55);
+      transition: width 0.25s ease-out;
+    }
+
+    .ad-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .ad-card {
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .ad-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ad-badge {
+      font-family: var(--font-goodly);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      background: rgba(59, 167, 242, 0.13);
+      border: 1px solid rgba(59, 167, 242, 0.28);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .ad-slot-id {
+      font-family: var(--font-exbed);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Responsive Adsterra Container */
+    .adsterra-container {
+      width: 100%;
+      min-height: 250px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px dashed rgba(11, 61, 145, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .adsterra-placeholder-hint {
+      font-family: var(--font-goodly);
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    .adsterra-placeholder-hint strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .ad-divider {
+      height: 1px;
+      width: 100%;
+      border: none;
+      background: linear-gradient(90deg, transparent, rgba(11, 61, 145, 0.16), rgba(59, 167, 242, 0.24), transparent);
+    }
+
+    .ad-scroll-cue {
+      font-family: var(--font-goodly);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-align: center;
+      padding: 4px 0;
+      letter-spacing: 0.02em;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* Continue Card */
+    .continue-card {
+      padding: 36px 24px;
+      text-align: center;
+      margin-top: 8px;
+      box-shadow: var(--glass-shadow), var(--glow-accent);
+    }
+
+    .continue-card h2 {
+      font-family: var(--font-moon);
+      font-size: clamp(1.55rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      color: var(--color-primary);
+      margin: 12px 0 10px;
+    }
+
+    .continue-card p {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      max-width: 480px;
+      margin: 0 auto 24px;
+    }
+
+    @media (min-width: 720px) {
+      .ad-card {
+        padding: 26px 28px;
+      }
+      .adsterra-container {
+        min-height: 280px;
+      }
+    }
+
+    /* ==========================================================================
+       9. 20-SECOND COUNTDOWN PAGE
+       ========================================================================== */
+    .center-stage {
+      min-height: calc(100vh - 210px);
+      display: grid;
+      place-items: center;
+      padding: 12px 0;
+    }
+
+    .countdown-card {
+      width: 100%;
+      max-width: 560px;
+      padding: 38px 24px;
+      text-align: center;
+      box-shadow: var(--glass-shadow), var(--glow-accent);
+    }
+
+    .countdown-heading {
+      font-family: var(--font-moon);
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .countdown-subtitle {
+      font-family: var(--font-goodly);
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      margin-bottom: 30px;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-glow {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127, 231, 214, 0.34), rgba(59, 167, 242, 0.14), transparent 72%);
+      filter: blur(10px);
+      z-index: 0;
+    }
+
+    .progress-ring {
+      width: 220px;
+      height: 220px;
+      transform: rotate(-90deg);
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 6px 18px rgba(59, 167, 242, 0.25));
+    }
+
+    .ring-track {
+      fill: rgba(255, 255, 255, 0.45);
+      stroke: rgba(11, 61, 145, 0.11);
+      stroke-width: 12;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#countdownGradient);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 565.4867;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.18s linear;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .countdown-number {
+      font-family: var(--font-exbed);
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .countdown-unit {
+      font-family: var(--font-goodly);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-top: 6px;
+    }
+
+    .ready-check {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ready-check.is-shown {
+      display: flex;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .countdown-status-text {
+      font-family: var(--font-goodly);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      min-height: 28px;
+      margin-bottom: 20px;
+    }
+
+    .countdown-status-text.is-ready {
+      color: #0B7A75;
+    }
+
+    /* Animated Checkmark SVG */
+    .checkmark-svg {
+      width: 72px;
+      height: 72px;
+      display: block;
+    }
+
+    .checkmark-circle {
+      stroke: url(#countdownGradient);
+      stroke-width: 3.5;
+      fill: rgba(127, 231, 214, 0.22);
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      animation: strokeDraw 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+
+    .checkmark-tick {
+      stroke: var(--color-primary);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: strokeDraw 0.4s 0.35s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+
+    @keyframes strokeDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ==========================================================================
+       10. COMPLETION PAGE
+       ========================================================================== */
+    .complete-card {
+      width: 100%;
+      max-width: 580px;
+      padding: 44px 26px;
+      text-align: center;
+      box-shadow: var(--glass-shadow), var(--glow-accent);
+    }
+
+    .complete-icon-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(127, 231, 214, 0.4), rgba(59, 167, 242, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 30px rgba(59, 167, 242, 0.22);
+    }
+
+    .complete-title {
+      font-family: var(--font-moon);
+      font-size: clamp(1.85rem, 4.5vw, 2.7rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .complete-subtitle {
+      font-family: var(--font-goodly);
+      font-size: 1.06rem;
+      color: var(--color-text-muted);
+      max-width: 420px;
+      margin: 0 auto 30px;
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .site-footer {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 16px 26px;
+    }
+
+    .footer-glass {
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    @media (min-width: 720px) {
+      .footer-glass {
+        flex-direction: row;
+        text-align: left;
+      }
+      .countdown-card,
+      .complete-card {
+        padding: 48px 40px;
+      }
+    }
+
+    /* ==========================================================================
+       12. REDUCED MOTION PREFERENCE
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .ambient-canvas,
+      .orb,
+      .ad-scroll-cue,
+      .view-section.is-visible,
+      .checkmark-circle,
+      .checkmark-tick,
+      .ready-check.is-shown {
+        animation: none !important;
+      }
+      .checkmark-circle,
+      .checkmark-tick {
+        stroke-dashoffset: 0 !important;
+      }
+      .progress-fill,
+      .ring-progress,
+      .btn-primary,
+      .nav-step {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Ambient Background -->
+  <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="floating-orbs" aria-hidden="true">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+  </div>
+
+  <!-- Shared SVG Gradients for Progress Ring & Checkmarks -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <linearGradient id="countdownGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0B3D91" />
+        <stop offset="55%" stop-color="#3BA7F2" />
+        <stop offset="100%" stop-color="#7FE7D6" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Glass Navigation Bar -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Experience progress">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.6 5.4L20.5 9l-4.3 4.2 1 5.9L12 16.3 6.8 19.1l1-5.9L3.5 9l5.9-.6L12 3z" />
+          </svg>
+        </div>
+        <span class="brand-name">DAILY FLOW</span>
+      </div>
+
+      <ol class="nav-steps">
+        <li class="nav-step is-active" id="nav-step-home">
+          <span class="step-num">1</span>
+          <span class="nav-step-label">Start</span>
+        </li>
+        <li class="nav-step" id="nav-step-ads">
+          <span class="step-num">2</span>
+          <span class="nav-step-label">Explore</span>
+        </li>
+        <li class="nav-step" id="nav-step-countdown">
+          <span class="step-num">3</span>
+          <span class="nav-step-label">Verify</span>
+        </li>
+        <li class="nav-step" id="nav-step-complete">
+          <span class="step-num">4</span>
+          <span class="nav-step-label">Done</span>
+        </li>
+      </ol>
+    </nav>
+  </header>
+
+  <!-- Main Multi-Section Container -->
+  <main class="app-main">
+    <!-- ======================================================================
+         PAGE 1: HOME PAGE
+         ====================================================================== -->
+    <section id="view-home" class="view-section is-visible" aria-labelledby="home-heading">
+      <div class="glass-card hero-card">
+        <span class="pill-badge">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>Fast • Glassmorphic • Ad-Supported</span>
+        </span>
+
+        <h1 id="home-heading" class="hero-title">Welcome to Your Daily Experience</h1>
+
+        <p class="hero-subtitle">
+          Enjoy a clean, modern, and seamless guided journey supported responsibly by verified sponsor placements.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" id="btn-start-now" class="btn-primary">
+            <span>Start Now</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Glass Information Card -->
+        <div class="info-glass-card">
+          <div class="info-header">
+            <h2 class="info-title">How Your Session Works</h2>
+            <span class="pill-badge">3 Simple Steps</span>
+          </div>
+
+          <div class="info-grid">
+            <article class="info-item">
+              <span class="info-index">01</span>
+              <div>
+                <h3>Scroll Sponsored Feed</h3>
+                <p>Browse the curated advertisement cards at your own pace with live scroll progress tracking.</p>
+              </div>
+            </article>
+
+            <article class="info-item">
+              <span class="info-index">02</span>
+              <div>
+                <h3>20-Second Verification</h3>
+                <p>Wait briefly while your session timer verifies smoothly with real-time state preservation.</p>
+              </div>
+            </article>
+
+            <article class="info-item">
+              <span class="info-index">03</span>
+              <div>
+                <h3>Complete Experience</h3>
+                <p>Receive instant confirmation once the countdown finishes and return home anytime.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: ADVERTISEMENT VIEWING PAGE
+         ====================================================================== -->
+    <section id="view-ads" class="view-section" aria-labelledby="ads-progress-label">
+      <!-- Top Sticky Progress Section -->
+      <div class="ad-progress-sticky">
+        <div class="ad-progress-card">
+          <div class="ad-progress-top">
+            <div class="ad-progress-label" id="ads-progress-label">
+              <span>Advertisement Progress:</span>
+              <span class="ad-progress-count" id="ad-progress-count">1 / 6</span>
+            </div>
+            <span class="ad-progress-percent" id="ad-progress-percent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ad-progress-bar-role">
+            <div class="progress-fill" id="ad-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertically Scrollable Advertisement Cards -->
+      <div class="ad-feed" id="ad-feed">
+        <!-- AD PLACEMENT 1 -->
+        <article class="glass-card ad-card" data-ad-index="1">
+          <div class="ad-card-header">
+            <span class="ad-badge">Advertisement</span>
+            <span class="ad-slot-id">Placement 01 / 06</span>
+          </div>
+          <div class="adsterra-container" id="adsterra-slot-1">
+            <!-- ============================================================
+                 ADSTERRA PLACEMENT 1 — PASTE OFFICIAL ADSTERRA CODE BELOW
+                 Example: Banner / Native Banner script provided by Adsterra.
+                 Keep original publisher script intact. Do not modify behavior.
+                 ============================================================ -->
+            <div class="adsterra-placeholder-hint">
+              <strong>Adsterra Ad Container #1</strong>
+              Insert your official Adsterra publisher code inside <code>#adsterra-slot-1</code>.
+            </div>
+            <!-- END ADSTERRA PLACEMENT 1 -->
+          </div>
+          <hr class="ad-divider" />
+          <p class="ad-scroll-cue">Scroll Down to Continue ↓</p>
+        </article>
+
+        <!-- AD PLACEMENT 2 -->
+        <article class="glass-card ad-card" data-ad-index="2">
+          <div class="ad-card-header">
+            <span class="ad-badge">Advertisement</span>
+            <span class="ad-slot-id">Placement 02 / 06</span>
+          </div>
+          <div class="adsterra-container" id="adsterra-slot-2">
+            <!-- ============================================================
+                 ADSTERRA PLACEMENT 2 — PASTE OFFICIAL ADSTERRA CODE BELOW
+                 ============================================================ -->
+            <div class="adsterra-placeholder-hint">
+              <strong>Adsterra Ad Container #2</strong>
+              Insert your official Adsterra publisher code inside <code>#adsterra-slot-2</code>.
+            </div>
+            <!-- END ADSTERRA PLACEMENT 2 -->
+          </div>
+          <hr class="ad-divider" />
+          <p class="ad-scroll-cue">Scroll Down to Continue ↓</p>
+        </article>
+
+        <!-- AD PLACEMENT 3 -->
+        <article class="glass-card ad-card" data-ad-index="3">
+          <div class="ad-card-header">
+            <span class="ad-badge">Advertisement</span>
+            <span class="ad-slot-id">Placement 03 / 06</span>
+          </div>
+          <div class="adsterra-container" id="adsterra-slot-3">
+            <!-- ============================================================
+                 ADSTERRA PLACEMENT 3 — PASTE OFFICIAL ADSTERRA CODE BELOW
+                 ============================================================ -->
+            <div class="adsterra-placeholder-hint">
+              <strong>Adsterra Ad Container #3</strong>
+              Insert your official Adsterra publisher code inside <code>#adsterra-slot-3</code>.
+            </div>
+            <!-- END ADSTERRA PLACEMENT 3 -->
+          </div>
+          <hr class="ad-divider" />
+          <p class="ad-scroll-cue">Scroll Down to Continue ↓</p>
+        </article>
+
+        <!-- AD PLACEMENT 4 -->
+        <article class="glass-card ad-card" data-ad-index="4">
+          <div class="ad-card-header">
+            <span class="ad-badge">Advertisement</span>
+            <span class="ad-slot-id">Placement 04 / 06</span>
+          </div>
+          <div class="adsterra-container" id="adsterra-slot-4">
+            <!-- ============================================================
+                 ADSTERRA PLACEMENT 4 — PASTE OFFICIAL ADSTERRA CODE BELOW
+                 ============================================================ -->
+            <div class="adsterra-placeholder-hint">
+              <strong>Adsterra Ad Container #4</strong>
+              Insert your official Adsterra publisher code inside <code>#adsterra-slot-4</code>.
+            </div>
+            <!-- END ADSTERRA PLACEMENT 4 -->
+          </div>
+          <hr class="ad-divider" />
+          <p class="ad-scroll-cue">Scroll Down to Continue ↓</p>
+        </article>
+
+        <!-- AD PLACEMENT 5 -->
+        <article class="glass-card ad-card" data-ad-index="5">
+          <div class="ad-card-header">
+            <span class="ad-badge">Advertisement</span>
+            <span class="ad-slot-id">Placement 05 / 06</span>
+          </div>
+          <div class="adsterra-container" id="adsterra-slot-5">
+            <!-- ============================================================
+                 ADSTERRA PLACEMENT 5 — PASTE OFFICIAL ADSTERRA CODE BELOW
+                 ============================================================ -->
+            <div class="adsterra-placeholder-hint">
+              <strong>Adsterra Ad Container #5</strong>
+              Insert your official Adsterra publisher code inside <code>#adsterra-slot-5</code>.
+            </div>
+            <!-- END ADSTERRA PLACEMENT 5 -->
+          </div>
+          <hr class="ad-divider" />
+          <p class="ad-scroll-cue">Scroll Down to Continue ↓</p>
+        </article>
+
+        <!-- AD PLACEMENT 6 -->
+        <article class="glass-card ad-card" data-ad-index="6">
+          <div class="ad-card-header">
+            <span class="ad-badge">Advertisement</span>
+            <span class="ad-slot-id">Placement 06 / 06</span>
+          </div>
+          <div class="adsterra-container" id="adsterra-slot-6">
+            <!-- ============================================================
+                 ADSTERRA PLACEMENT 6 — PASTE OFFICIAL ADSTERRA CODE BELOW
+                 ============================================================ -->
+            <div class="adsterra-placeholder-hint">
+              <strong>Adsterra Ad Container #6</strong>
+              Insert your official Adsterra publisher code inside <code>#adsterra-slot-6</code>.
+            </div>
+            <!-- END ADSTERRA PLACEMENT 6 -->
+          </div>
+          <hr class="ad-divider" />
+          <p class="ad-scroll-cue">Scroll Down to Continue ↓</p>
+        </article>
+
+        <!-- Final Continue Glass Card -->
+        <div class="glass-card continue-card" id="continue-card">
+          <span class="pill-badge">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>All Placements Viewed</span>
+          </span>
+          <h2>You're Almost There!</h2>
+          <p>Continue to the next step of your experience.</p>
+          <button type="button" id="btn-continue" class="btn-primary">
+            CONTINUE →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: 20-SECOND COUNTDOWN PAGE
+         ====================================================================== -->
+    <section id="view-countdown" class="view-section" aria-labelledby="countdown-heading">
+      <div class="center-stage">
+        <div class="glass-card countdown-card">
+          <h2 id="countdown-heading" class="countdown-heading">Please Wait...</h2>
+          <p class="countdown-subtitle">Your next step will be available shortly.</p>
+
+          <div class="ring-wrapper" aria-live="polite">
+            <div class="ring-glow" aria-hidden="true"></div>
+            <svg class="progress-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring-track" cx="100" cy="100" r="90"></circle>
+              <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="90"></circle>
+            </svg>
+
+            <div class="ring-center">
+              <div id="countdown-display">
+                <div class="countdown-number" id="countdown-number">20</div>
+                <div class="countdown-unit">Seconds</div>
+              </div>
+
+              <div class="ready-check" id="countdown-ready-check">
+                <svg class="checkmark-svg" viewBox="0 0 52 52" aria-hidden="true">
+                  <circle class="checkmark-circle" cx="26" cy="26" r="24" />
+                  <path class="checkmark-tick" d="M15 27l7 7 15-15" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <p class="countdown-status-text" id="countdown-status-text">
+            Verifying your session...
+          </p>
+
+          <button type="button" id="btn-next-step" class="btn-primary" disabled>
+            Please Wait...
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4: COMPLETION PAGE
+         ====================================================================== -->
+    <section id="view-complete" class="view-section" aria-labelledby="complete-heading">
+      <div class="center-stage">
+        <div class="glass-card complete-card">
+          <div class="complete-icon-wrap" aria-hidden="true">
+            <svg class="checkmark-svg" viewBox="0 0 52 52">
+              <circle class="checkmark-circle" cx="26" cy="26" r="24" />
+              <path class="checkmark-tick" d="M15 27l7 7 15-15" />
+            </svg>
+          </div>
+
+          <h2 id="complete-heading" class="complete-title">Congratulations!</h2>
+          <p class="complete-subtitle">Your session has been completed successfully.</p>
+
+          <button type="button" id="btn-back-home" class="btn-primary">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Glass Footer -->
+  <footer class="site-footer">
+    <div class="footer-glass">
+      <span>&copy; <span id="footer-year">2026</span> Daily Flow Experience. All rights reserved.</span>
+      <span>Policy-Compliant Ad-Supported Web Experience</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT APPLICATION CONTROLLER
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         CONFIGURATION & CONSTANTS
+         ---------------------------------------------------------------------- */
+      const COUNTDOWN_SECONDS = 20;
+      const RING_RADIUS = 90;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+      const STORAGE_KEYS = {
+        VIEW: 'df_current_view',
+        COUNTDOWN_START: 'df_countdown_start_ms',
+        COUNTDOWN_DONE: 'df_countdown_done',
+        MAX_AD_INDEX: 'df_max_ad_index'
+      };
+
+      /* ----------------------------------------------------------------------
+         DOM REFERENCES
+         ---------------------------------------------------------------------- */
+      const views = {
+        home: document.getElementById('view-home'),
+        ads: document.getElementById('view-ads'),
+        countdown: document.getElementById('view-countdown'),
+        complete: document.getElementById('view-complete')
+      };
+
+      const navSteps = {
+        home: document.getElementById('nav-step-home'),
+        ads: document.getElementById('nav-step-ads'),
+        countdown: document.getElementById('nav-step-countdown'),
+        complete: document.getElementById('nav-step-complete')
+      };
+
+      const btnStartNow = document.getElementById('btn-start-now');
+      const btnContinue = document.getElementById('btn-continue');
+      const btnNextStep = document.getElementById('btn-next-step');
+      const btnBackHome = document.getElementById('btn-back-home');
+
+      const adFeed = document.getElementById('ad-feed');
+      const adCards = Array.from(document.querySelectorAll('.ad-card'));
+      const adProgressCount = document.getElementById('ad-progress-count');
+      const adProgressPercent = document.getElementById('ad-progress-percent');
+      const adProgressFill = document.getElementById('ad-progress-fill');
+      const adProgressRole = document.getElementById('ad-progress-bar-role');
+      const continueCard = document.getElementById('continue-card');
+
+      const ringProgress = document.getElementById('ring-progress');
+      const countdownDisplay = document.getElementById('countdown-display');
+      const countdownNumber = document.getElementById('countdown-number');
+      const countdownReadyCheck = document.getElementById('countdown-ready-check');
+      const countdownStatusText = document.getElementById('countdown-status-text');
+      const footerYear = document.getElementById('footer-year');
+
+      /* ----------------------------------------------------------------------
+         APPLICATION STATE
+         ---------------------------------------------------------------------- */
+      let currentView = 'home';
+      let countdownTimerId = null;
+      let scrollRafId = null;
+      let scrollListenerAttached = false;
+
+      /* ----------------------------------------------------------------------
+         SAFE SESSION STORAGE HELPERS
+         ---------------------------------------------------------------------- */
+      function safeSetSession(key, value) {
+        try {
+          sessionStorage.setItem(key, String(value));
+        } catch (err) {
+          console.warn('sessionStorage unavailable:', err);
+        }
+      }
+
+      function safeGetSession(key) {
+        try {
+          return sessionStorage.getItem(key);
+        } catch (err) {
+          console.warn('sessionStorage unavailable:', err);
+          return null;
+        }
+      }
+
+      function safeRemoveSession(key) {
+        try {
+          sessionStorage.removeItem(key);
+        } catch (err) {
+          console.warn('sessionStorage unavailable:', err);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         NAVIGATION & STEPPER UI
+         ---------------------------------------------------------------------- */
+      function updateStepper(activeKey) {
+        const order = ['home', 'ads', 'countdown', 'complete'];
+        const activeIndex = order.indexOf(activeKey);
+
+        order.forEach(function (key, idx) {
+          const el = navSteps[key];
+          if (!el) return;
+          el.classList.remove('is-active', 'is-done');
+          if (idx < activeIndex) {
+            el.classList.add('is-done');
+          } else if (idx === activeIndex) {
+            el.classList.add('is-active');
+          }
+        });
+      }
+
+      function navigateTo(viewKey, options) {
+        if (!views[viewKey]) return;
+        const opts = options || {};
+
+        // Clean up active listeners/timers when leaving views
+        if (currentView === 'ads' && viewKey !== 'ads') {
+          detachScrollTracking();
+        }
+        if (currentView === 'countdown' && viewKey !== 'countdown') {
+          stopCountdownTimer();
+        }
+
+        Object.keys(views).forEach(function (key) {
+          views[key].classList.remove('is-visible');
+        });
+
+        views[viewKey].classList.add('is-visible');
+        currentView = viewKey;
+        safeSetSession(STORAGE_KEYS.VIEW, viewKey);
+        updateStepper(viewKey);
+
+        if (!opts.skipScrollReset) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        if (viewKey === 'ads') {
+          attachScrollTracking();
+          requestAnimationFrame(updateAdScrollProgress);
+        } else if (viewKey === 'countdown') {
+          startOrResumeCountdown();
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         SCROLL PROGRESS TRACKING (ADVERTISEMENT VIEW)
+         ---------------------------------------------------------------------- */
+      function updateAdScrollProgress() {
+        scrollRafId = null;
+        if (currentView !== 'ads' || !adFeed || adCards.length === 0) return;
+
+        const totalAds = adCards.length;
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const feedRect = adFeed.getBoundingClientRect();
+
+        // Determine scroll progress across the ad feed down to the Continue card
+        const feedStart = window.scrollY + feedRect.top;
+        const continueRect = continueCard ? continueCard.getBoundingClientRect() : null;
+        const targetBottom = continueRect
+          ? (window.scrollY + continueRect.top + continueRect.height * 0.4)
+          : (feedStart + adFeed.offsetHeight);
+
+        const scrollableDistance = Math.max(1, targetBottom - viewportHeight - feedStart + 120);
+        const currentDistance = window.scrollY - feedStart + 120;
+        const rawRatio = currentDistance / scrollableDistance;
+        const clampedRatio = Math.max(0, Math.min(1, rawRatio));
+        const percent = Math.round(clampedRatio * 100);
+
+        // Determine highest ad card reached in viewport
+        let currentAdIndex = 1;
+        adCards.forEach(function (card, index) {
+          const rect = card.getBoundingClientRect();
+          if (rect.top <= viewportHeight * 0.65) {
+            currentAdIndex = index + 1;
+          }
+        });
+
+        const storedMax = parseInt(safeGetSession(STORAGE_KEYS.MAX_AD_INDEX) || '1', 10);
+        const effectiveIndex = Math.max(currentAdIndex, isNaN(storedMax) ? 1 : storedMax);
+        const clampedIndex = Math.min(totalAds, Math.max(1, effectiveIndex));
+        safeSetSession(STORAGE_KEYS.MAX_AD_INDEX, clampedIndex);
+
+        if (adProgressCount) {
+          adProgressCount.textContent = clampedIndex + ' / ' + totalAds;
+        }
+        if (adProgressPercent) {
+          adProgressPercent.textContent = percent + '%';
+        }
+        if (adProgressFill) {
+          adProgressFill.style.width = percent + '%';
+        }
+        if (adProgressRole) {
+          adProgressRole.setAttribute('aria-valuenow', String(percent));
+        }
+      }
+
+      function onWindowScroll() {
+        if (scrollRafId !== null) return;
+        scrollRafId = requestAnimationFrame(updateAdScrollProgress);
+      }
+
+      function attachScrollTracking() {
+        if (scrollListenerAttached) return;
+        window.addEventListener('scroll', onWindowScroll, { passive: true });
+        window.addEventListener('resize', onWindowScroll, { passive: true });
+        scrollListenerAttached = true;
+      }
+
+      function detachScrollTracking() {
+        if (!scrollListenerAttached) return;
+        window.removeEventListener('scroll', onWindowScroll);
+        window.removeEventListener('resize', onWindowScroll);
+        if (scrollRafId !== null) {
+          cancelAnimationFrame(scrollRafId);
+          scrollRafId = null;
+        }
+        scrollListenerAttached = false;
+      }
+
+      /* ----------------------------------------------------------------------
+         20-SECOND ACCURATE TIMESTAMP COUNTDOWN
+         ---------------------------------------------------------------------- */
+      function stopCountdownTimer() {
+        if (countdownTimerId !== null) {
+          clearInterval(countdownTimerId);
+          countdownTimerId = null;
+        }
+      }
+
+      function setCountdownUIInProgress(remainingMs) {
+        const clampedMs = Math.max(0, remainingMs);
+        const secondsLeft = Math.ceil(clampedMs / 1000);
+        const safeSeconds = Math.max(0, Math.min(COUNTDOWN_SECONDS, secondsLeft));
+        const elapsedFraction = 1 - (clampedMs / (COUNTDOWN_SECONDS * 1000));
+        const clampedFraction = Math.max(0, Math.min(1, elapsedFraction));
+        const dashOffset = RING_CIRCUMFERENCE * (1 - clampedFraction);
+
+        if (countdownNumber) {
+          countdownNumber.textContent = String(safeSeconds);
+        }
+        if (ringProgress) {
+          ringProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+          ringProgress.style.strokeDashoffset = String(dashOffset);
+        }
+        if (countdownDisplay) {
+          countdownDisplay.style.display = 'block';
+        }
+        if (countdownReadyCheck) {
+          countdownReadyCheck.classList.remove('is-shown');
+        }
+        if (countdownStatusText) {
+          countdownStatusText.textContent = 'Please Wait...';
+          countdownStatusText.classList.remove('is-ready');
+        }
+        if (btnNextStep) {
+          btnNextStep.disabled = true;
+          btnNextStep.textContent = 'Please Wait...';
+        }
+      }
+
+      function setCountdownUIComplete() {
+        stopCountdownTimer();
+        safeSetSession(STORAGE_KEYS.COUNTDOWN_DONE, 'true');
+
+        if (ringProgress) {
+          ringProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+          ringProgress.style.strokeDashoffset = '0';
+        }
+        if (countdownDisplay) {
+          countdownDisplay.style.display = 'none';
+        }
+        if (countdownReadyCheck) {
+          countdownReadyCheck.classList.add('is-shown');
+        }
+        if (countdownStatusText) {
+          countdownStatusText.textContent = "You're Ready!";
+          countdownStatusText.classList.add('is-ready');
+        }
+        if (btnNextStep) {
+          btnNextStep.disabled = false;
+          btnNextStep.textContent = 'Next Step →';
+        }
+      }
+
+      function startOrResumeCountdown() {
+        // Prevent duplicate timers
+        stopCountdownTimer();
+
+        if (safeGetSession(STORAGE_KEYS.COUNTDOWN_DONE) === 'true') {
+          setCountdownUIComplete();
+          return;
+        }
+
+        let startTimeMs = parseInt(safeGetSession(STORAGE_KEYS.COUNTDOWN_START) || '', 10);
+        const now = Date.now();
+
+        if (isNaN(startTimeMs) || startTimeMs <= 0 || startTimeMs > now) {
+          startTimeMs = now;
+          safeSetSession(STORAGE_KEYS.COUNTDOWN_START, startTimeMs);
+        }
+
+        const totalDurationMs = COUNTDOWN_SECONDS * 1000;
+
+        function tick() {
+          const elapsedMs = Date.now() - startTimeMs;
+          const remainingMs = Math.max(0, totalDurationMs - elapsedMs);
+
+          if (remainingMs <= 0) {
+            setCountdownUIComplete();
+            return;
+          }
+
+          setCountdownUIInProgress(remainingMs);
+        }
+
+        // Immediate render so there's zero flicker
+        tick();
+
+        if (safeGetSession(STORAGE_KEYS.COUNTDOWN_DONE) !== 'true') {
+          countdownTimerId = setInterval(tick, 120);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         SESSION RESET FOR NEW RUNS
+         ---------------------------------------------------------------------- */
+      function resetSessionToHome() {
+        stopCountdownTimer();
+        detachScrollTracking();
+        safeRemoveSession(STORAGE_KEYS.COUNTDOWN_START);
+        safeRemoveSession(STORAGE_KEYS.COUNTDOWN_DONE);
+        safeRemoveSession(STORAGE_KEYS.MAX_AD_INDEX);
+
+        if (adProgressCount) adProgressCount.textContent = '1 / ' + adCards.length;
+        if (adProgressPercent) adProgressPercent.textContent = '0%';
+        if (adProgressFill) adProgressFill.style.width = '0%';
+        if (adProgressRole) adProgressRole.setAttribute('aria-valuenow', '0');
+
+        navigateTo('home');
+      }
+
+      /* ----------------------------------------------------------------------
+         EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      function bindEvents() {
+        if (btnStartNow) {
+          btnStartNow.addEventListener('click', function () {
+            safeSetSession(STORAGE_KEYS.MAX_AD_INDEX, '1');
+            navigateTo('ads');
+          });
+        }
+
+        if (btnContinue) {
+          btnContinue.addEventListener('click', function () {
+            // Preserve legitimate session state; do NOT refresh or reload ad containers
+            navigateTo('countdown');
+          });
+        }
+
+        if (btnNextStep) {
+          btnNextStep.addEventListener('click', function () {
+            if (safeGetSession(STORAGE_KEYS.COUNTDOWN_DONE) !== 'true') {
+              return;
+            }
+            navigateTo('complete');
+          });
+        }
+
+        if (btnBackHome) {
+          btnBackHome.addEventListener('click', function () {
+            resetSessionToHome();
+          });
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         INITIALIZATION & SESSION RESTORATION
+         ---------------------------------------------------------------------- */
+      function init() {
+        try {
+          if (footerYear) {
+            footerYear.textContent = String(new Date().getFullYear());
+          }
+
+          if (ringProgress) {
+            ringProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+            ringProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+          }
+
+          bindEvents();
+
+          const savedView = safeGetSession(STORAGE_KEYS.VIEW);
+          if (savedView && views[savedView] && savedView !== 'home') {
+            navigateTo(savedView, { skipScrollReset: true });
+          } else {
+            navigateTo('home', { skipScrollReset: true });
+          }
+        } catch (err) {
+          console.error('Initialization error:', err);
+          navigateTo('home', { skipScrollReset: true });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
